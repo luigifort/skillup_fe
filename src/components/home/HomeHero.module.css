@@ -1,0 +1,292 @@
+.hero {
+    padding: 100px 24px;
+    background: var(--color-background);
+}
+
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    align-items: center;
+    gap: 80px;
+}
+
+.content {
+    max-width: 560px;
+}
+
+.eyebrow {
+    display: inline-block;
+    margin-bottom: 24px;
+
+    color: var(--color-primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.title {
+    color: var(--color-text);
+    font-size: clamp(42px, 5vw, 64px);
+    line-height: 1.08;
+    letter-spacing: -2.5px;
+    font-weight: 700;
+}
+
+.title span {
+    color: var(--color-primary);
+}
+
+.description {
+    max-width: 480px;
+    margin-top: 24px;
+
+    color: var(--color-text-muted);
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 32px;
+}
+
+.primaryButton,
+.secondaryButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: var(--radius-md);
+
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 150ms ease;
+}
+
+.primaryButton {
+    background: var(--color-primary);
+    color: white;
+}
+
+.primaryButton:hover {
+    background: var(--color-primary-hover);
+}
+
+.secondaryButton {
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text);
+}
+
+.secondaryButton:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.note {
+    margin-top: 24px;
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+/* Visual */
+
+.visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 390px;
+
+    border-radius: 24px;
+    background: #eef0ff;
+}
+
+.visualCard {
+    width: min(100% - 64px, 370px);
+    padding: 28px;
+
+    border: 1px solid rgba(230, 233, 239, 0.8);
+    border-radius: 16px;
+    background: var(--color-surface);
+    box-shadow: 0 20px 60px rgba(32, 41, 56, 0.08);
+}
+
+.visualHeader,
+.progressHeader,
+.visualFooter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.visualLabel {
+    color: var(--color-text-muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.status {
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #edf7f0;
+    color: #348653;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.courseIcon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 32px;
+
+    border-radius: 12px;
+    background: #eef0ff;
+    color: var(--color-primary);
+    font-size: 25px;
+}
+
+.courseTitle {
+    margin-top: 20px;
+    color: var(--color-text);
+    font-size: 21px;
+    letter-spacing: -0.5px;
+}
+
+.courseDescription {
+    margin-top: 8px;
+    color: var(--color-text-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.progressHeader {
+    margin-top: 32px;
+    color: var(--color-text-muted);
+    font-size: 12px;
+}
+
+.progressHeader strong {
+    color: var(--color-text);
+}
+
+.progressTrack {
+    height: 7px;
+    margin-top: 12px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #edf0f5;
+}
+
+.progressBar {
+    width: 65%;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-primary);
+}
+
+.visualFooter {
+    margin-top: 14px;
+    color: var(--color-text-muted);
+    font-size: 11px;
+}
+
+.floatingCard {
+    position: absolute;
+    right: 0;
+    bottom: 30px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-surface);
+    box-shadow: 0 12px 30px rgba(32, 41, 56, 0.08);
+}
+
+.checkIcon {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: #edf7f0;
+    color: #348653;
+    font-weight: 700;
+}
+
+.floatingCard strong {
+    color: var(--color-text);
+    font-size: 12px;
+}
+
+.floatingCard p {
+    margin-top: 3px;
+    color: var(--color-text-muted);
+    font-size: 11px;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .container {
+        grid-template-columns: 1fr;
+        gap: 56px;
+    }
+
+    .content {
+        max-width: 650px;
+    }
+
+    .visual {
+        min-height: 360px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        padding: 64px 16px;
+    }
+
+    .title {
+        letter-spacing: -1.5px;
+    }
+
+    .description {
+        font-size: 15px;
+    }
+
+    .actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .visual {
+        min-height: 330px;
+    }
+
+    .visualCard {
+        padding: 22px;
+    }
+
+    .floatingCard {
+        right: -4px;
+        bottom: 16px;
+    }
+}
