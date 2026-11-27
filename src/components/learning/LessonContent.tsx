@@ -5,6 +5,8 @@ import styles from "./LessonContent.module.css";
 
 type LessonContentProps = {
     lesson: Lesson;
+    isCompleted: boolean;
+    onToggleCompletion: () => void;
 };
 
 function renderContentBlock(block: LessonContentBlock, index: number) {
@@ -56,6 +58,8 @@ function renderContentBlock(block: LessonContentBlock, index: number) {
 
 export default function LessonContent({
     lesson,
+    isCompleted,
+    onToggleCompletion,
 }: LessonContentProps) {
     return (
         <article className={styles.content}>
@@ -83,6 +87,18 @@ export default function LessonContent({
                         Il contenuto di questa lezione sarà disponibile prossimamente.
                     </p>
                 )}
+            </div>
+            <div className={styles.completion}>
+                <button
+                    type="button"
+                    className={styles.completionButton}
+                    onClick={onToggleCompletion}
+                    aria-pressed={isCompleted}
+                >
+                    {isCompleted
+                        ? "✓ Lezione completata"
+                        : "Segna come completata"}
+                </button>
             </div>
         </article>
     );

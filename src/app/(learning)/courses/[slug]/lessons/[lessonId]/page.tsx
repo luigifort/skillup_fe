@@ -5,9 +5,7 @@ import Link from "next/link";
 import { courses } from "@/mock/courses";
 import { lessons } from "@/mock/lessons";
 
-import LessonSidebar from "@/components/learning/LessonSidebar";
-import LessonContent from "@/components/learning/LessonContent";
-import LessonNavigation from "@/components/learning/LessonNavigation";
+import LearningExperience from "@/components/learning/LearningExperience";
 
 import styles from "./page.module.css";
 
@@ -93,23 +91,13 @@ export default async function LessonPage({
                     </div>
                 </div>
 
-                <div className={styles.learningGrid}>
-                    <LessonSidebar
-                        course={course}
-                        lessons={courseLessons}
-                        currentLessonId={currentLesson.id}
-                    />
-
-                    <div className={styles.lessonArea}>
-                        <LessonContent lesson={currentLesson} />
-
-                        <LessonNavigation
-                            courseSlug={course.slug}
-                            previousLesson={previousLesson}
-                            nextLesson={nextLesson}
-                        />
-                    </div>
-                </div>
+                <LearningExperience
+                    course={course}
+                    lessons={courseLessons}
+                    lesson={currentLesson}
+                    previousLesson={previousLesson}
+                    nextLesson={nextLesson}
+                />
 
             </div>
         </div>

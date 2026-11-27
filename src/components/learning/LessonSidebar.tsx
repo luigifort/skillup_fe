@@ -10,12 +10,14 @@ type LessonSidebarProps = {
     course: Course;
     lessons: Lesson[];
     currentLessonId: string;
+    completedLessonIds: string[];
 };
 
 export default function LessonSidebar({
     course,
     lessons,
     currentLessonId,
+    completedLessonIds,
 }: LessonSidebarProps) {
     return (
         <aside className={styles.sidebar}>
@@ -36,6 +38,7 @@ export default function LessonSidebar({
                     {lessons.map((lesson) => {
                         const isActive =
                             lesson.id === currentLessonId;
+                        const isCompleted = completedLessonIds?.includes(lesson.id);
 
                         return (
                             <li
@@ -63,6 +66,14 @@ export default function LessonSidebar({
                                             {lesson.duration}
                                         </span>
                                     </span>
+                                    {isCompleted && (
+                                        <span
+                                            className={styles.completedMark}
+                                            aria-label="Lezione completata"
+                                        >
+                                            ✓
+                                        </span>
+                                    )}
                                 </Link>
                             </li>
                         );

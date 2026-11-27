@@ -1,0 +1,30 @@
+.learningGrid {
+    display: grid;
+    grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+}
+
+.lessonArea {
+    min-width: 0;
+}
+
+.completedMark {
+    flex-shrink: 0;
+    color: #16a34a;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+@media (max-width: 900px) {
+    .learningGrid {
+        grid-template-columns: minmax(220px, 260px) minmax(0, 1fr);
+        gap: 16px;
+    }
+}
+
+@media (max-width: 768px) {
+    .learningGrid {
+        grid-template-columns: 1fr;
+    }
+}
