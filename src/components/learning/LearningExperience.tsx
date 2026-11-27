@@ -9,6 +9,11 @@ import LessonSidebar from "./LessonSidebar";
 import LessonContent from "./LessonContent";
 import LessonNavigation from "./LessonNavigation";
 
+import {
+    getLearningProgressKey,
+    parseLearningProgress,
+} from "@/lib/learning-progress";
+
 import styles from "./LearningExperience.module.css";
 
 type LearningExperienceProps = {
@@ -31,31 +36,26 @@ export default function LearningExperience({
 
     const [isLoaded, setIsLoaded] = useState(false);
 
-    const storageKey = `skillup:progress:${course.slug}`;
+    const storageKey = getLearningProgressKey(course.slug);
 
     // Recupera i progressi salvati
     useEffect(() => {
         try {
             const savedProgress = localStorage.getItem(storageKey);
 
-            if (savedProgress) {
-                const parsedProgress: unknown = JSON.parse(savedProgress);
+            const parsedProgress = parseLearningProgress(savedProgress);
 
-                if (
-                    Array.isArray(parsedProgress) &&
-                    parsedProgress.every(
-                        (id) => typeof id === "string"
-                    )
-                ) {
-                    setCompletedLessonIds(parsedProgress);
-                }
-            }
+            const validLessonIds = parsedProgress.filter((id) =>
+                lessons.some((item) => item.id === id)
+            );
+
+            setCompletedLessonIds(validLessonIds);
         } catch {
             console.error("Impossibile recuperare i progressi del corso.");
         } finally {
             setIsLoaded(true);
         }
-    }, [storageKey]);
+    }, [storageKey, lessons]);
 
     // Salva i progressi quando cambiano
     useEffect(() => {
