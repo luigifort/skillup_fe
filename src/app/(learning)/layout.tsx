@@ -1,5 +1,6 @@
 import LearningHeader from "@/components/layout/LearningHeader";
 import styles from "./layout.module.css";
+import LearningFooter from "@/components/layout/LearningFooter";
 
 export default function LearningLayout({
     children,
@@ -13,6 +14,7 @@ export default function LearningLayout({
             <main className={styles.main}>
                 {children}
             </main>
+            <LearningFooter />
         </div>
     );
 }
