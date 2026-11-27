@@ -1,6 +1,7 @@
 // Questo layout verrà condiviso da tutte le pagine appartenenti al gruppo (public).
 
 
+import PublicFooter from "@/components/layout/PublicFooter";
 import PublicHeader from "@/components/layout/PublicHeader";
 
 export default function PublicLayout({
@@ -12,6 +13,7 @@ export default function PublicLayout({
         <>
             <PublicHeader />
             <main>{children}</main>
+            <PublicFooter />
         </>
     );
 }
