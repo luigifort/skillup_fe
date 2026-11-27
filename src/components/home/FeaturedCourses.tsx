@@ -1,6 +1,7 @@
 
 import Link from "next/link";
 import { featuredCourses } from "@/mock/courses";
+import CourseCard from "@/components/courses/CourseCard";
 import styles from "./FeaturedCourses.module.css";
 
 export default function FeaturedCourses() {
@@ -30,40 +31,7 @@ export default function FeaturedCourses() {
 
                 <div className={styles.grid}>
                     {featuredCourses.map((course) => (
-                        <article key={course.id} className={styles.card}>
-                            <div className={styles.cardVisual}>
-                                <span className={styles.category}>
-                                    {course.category}
-                                </span>
-                                <span className={styles.visualIcon}>✦</span>
-                            </div>
-
-                            <div className={styles.cardContent}>
-                                <span className={styles.level}>
-                                    {course.level}
-                                </span>
-
-                                <h3 className={styles.courseTitle}>
-                                    {course.title}
-                                </h3>
-
-                                <p className={styles.courseDescription}>
-                                    {course.description}
-                                </p>
-
-                                <div className={styles.cardFooter}>
-                                    <span>{course.duration}</span>
-                                    <span>{course.lessonsCount} lezioni</span>
-                                </div>
-
-                                <Link
-                                    href={`/courses/${course.slug}`}
-                                    className={styles.courseLink}
-                                >
-                                    Scopri il corso →
-                                </Link>
-                            </div>
-                        </article>
+                        <CourseCard key={course.id} course={course} />
                     ))}
                 </div>
             </div>

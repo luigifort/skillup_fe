@@ -10,7 +10,7 @@ export type Course = {
     lessonsCount: number;
 };
 
-export const featuredCourses: Course[] = [
+export const courses: Course[] = [
     {
         id: "1",
         slug: "frontend-development",
@@ -27,7 +27,7 @@ export const featuredCourses: Course[] = [
         slug: "react-fundamentals",
         title: "React Fundamentals",
         description:
-            "Scopri i concetti fondamentali di React e impara a sviluppare applicazioni component-based.",
+            "Scopri i concetti fondamentali di React e sviluppa applicazioni component-based.",
         category: "Sviluppo web",
         level: "Intermedio",
         duration: "16 ore",
@@ -44,4 +44,39 @@ export const featuredCourses: Course[] = [
         duration: "10 ore",
         lessonsCount: 10,
     },
+    {
+        id: "4",
+        slug: "html-css-fundamentals",
+        title: "HTML e CSS Fundamentals",
+        description:
+            "Impara a strutturare pagine web accessibili e a realizzare layout responsive.",
+        category: "Sviluppo web",
+        level: "Principiante",
+        duration: "8 ore",
+        lessonsCount: 9,
+    },
+    {
+        id: "5",
+        slug: "javascript-advanced",
+        title: "JavaScript avanzato",
+        description:
+            "Approfondisci asincronia, array methods, moduli e i principali concetti del linguaggio.",
+        category: "Programmazione",
+        level: "Avanzato",
+        duration: "14 ore",
+        lessonsCount: 13,
+    },
+    {
+        id: "6",
+        slug: "ux-ui-design",
+        title: "Fondamenti di UX/UI Design",
+        description:
+            "Scopri i principi di progettazione delle interfacce e le basi dell'esperienza utente.",
+        category: "Design",
+        level: "Principiante",
+        duration: "9 ore",
+        lessonsCount: 8,
+    },
 ];
+
+export const featuredCourses = courses.slice(0, 3);
