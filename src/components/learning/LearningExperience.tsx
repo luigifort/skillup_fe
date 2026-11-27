@@ -74,6 +74,14 @@ export default function LearningExperience({
     const isCurrentLessonCompleted =
         completedLessonIds.includes(lesson.id);
 
+    const completedCount = lessons.filter((item) =>
+        completedLessonIds.includes(item.id)
+    ).length;
+
+    const progressPercentage = lessons.length > 0
+        ? Math.round((completedCount / lessons.length) * 100)
+        : 0;
+
     function toggleLessonCompletion() {
         setCompletedLessonIds((currentIds) => {
             if (currentIds.includes(lesson.id)) {
@@ -93,6 +101,8 @@ export default function LearningExperience({
                 lessons={lessons}
                 currentLessonId={lesson.id}
                 completedLessonIds={completedLessonIds}
+                completedCount={completedCount}
+                progressPercentage={progressPercentage}
             />
 
             <div className={styles.lessonArea}>

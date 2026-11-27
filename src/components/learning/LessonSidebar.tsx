@@ -11,6 +11,8 @@ type LessonSidebarProps = {
     lessons: Lesson[];
     currentLessonId: string;
     completedLessonIds: string[];
+    completedCount: number;
+    progressPercentage: number;
 };
 
 export default function LessonSidebar({
@@ -18,6 +20,8 @@ export default function LessonSidebar({
     lessons,
     currentLessonId,
     completedLessonIds,
+    completedCount,
+    progressPercentage,
 }: LessonSidebarProps) {
     return (
         <aside className={styles.sidebar}>
@@ -31,6 +35,30 @@ export default function LessonSidebar({
                 <p>
                     {lessons.length} lezioni disponibili
                 </p>
+                <div className={styles.progress}>
+                    <div className={styles.progressInfo}>
+                        <span>Il tuo progresso</span>
+                        <strong>{progressPercentage}%</strong>
+                    </div>
+
+                    <div
+                        className={styles.progressTrack}
+                        role="progressbar"
+                        aria-label="Completamento del corso"
+                        aria-valuenow={completedCount}
+                        aria-valuemin={0}
+                        aria-valuemax={lessons.length}
+                    >
+                        <span
+                            className={styles.progressFill}
+                            style={{ width: `${progressPercentage}%` }}
+                        />
+                    </div>
+
+                    <span className={styles.progressDescription}>
+                        {completedCount} di {lessons.length} lezioni completate
+                    </span>
+                </div>
             </div>
 
             <nav aria-label="Lezioni del corso">

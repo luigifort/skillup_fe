@@ -105,6 +105,51 @@
     font-weight: 700;
 }
 
+.progress {
+    margin-top: 20px;
+}
+
+.progressInfo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.progressInfo span {
+    color: var(--color-text-muted);
+    font-size: 12px;
+}
+
+.progressInfo strong {
+    color: var(--color-primary);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.progressTrack {
+    width: 100%;
+    height: 7px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--color-border);
+}
+
+.progressFill {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-primary);
+    transition: width 200ms ease;
+}
+
+.progressDescription {
+    display: block;
+    margin-top: 8px;
+    color: var(--color-text-muted);
+    font-size: 11px;
+}
+
 @media (max-width: 600px) {
     .header {
         padding: 20px 16px;
