@@ -1,12 +1,5 @@
-
-import type { Course } from "@/mock/courses";
-import type { Lesson } from "@/mock/lessons";
 import styles from "./CourseDetail.module.css";
 
-type CourseDetailProps = {
-    course: Course;
-    lessons: Lesson[];
-};
 
 export default function CourseDetail({
     course,

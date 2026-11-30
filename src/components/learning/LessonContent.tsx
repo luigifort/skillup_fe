@@ -1,6 +1,3 @@
-
-import type { Lesson, LessonContentBlock } from "@/mock/lessons";
-
 import styles from "./LessonContent.module.css";
 
 type LessonContentProps = {

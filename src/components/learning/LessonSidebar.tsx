@@ -1,9 +1,6 @@
 
 import Link from "next/link";
 
-import type { Course } from "@/mock/courses";
-import type { Lesson } from "@/mock/lessons";
-
 import styles from "./LessonSidebar.module.css";
 
 type LessonSidebarProps = {

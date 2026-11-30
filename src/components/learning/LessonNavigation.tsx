@@ -1,15 +1,7 @@
 
 import Link from "next/link";
 
-import type { Lesson } from "@/mock/lessons";
-
 import styles from "./LessonNavigation.module.css";
-
-type LessonNavigationProps = {
-    courseSlug: string;
-    previousLesson: Lesson | null;
-    nextLesson: Lesson | null;
-};
 
 export default function LessonNavigation({
     courseSlug,

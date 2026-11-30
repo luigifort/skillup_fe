@@ -1,15 +1,3 @@
-
-export type Course = {
-    id: string;
-    slug: string;
-    title: string;
-    description: string;
-    category: string;
-    level: "Principiante" | "Intermedio" | "Avanzato";
-    duration: string;
-    lessonsCount: number;
-};
-
 export const courses: Course[] = [
     {
         id: "1",

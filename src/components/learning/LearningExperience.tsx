@@ -2,9 +2,6 @@
 
 import { useEffect, useState } from "react";
 
-import type { Course } from "@/mock/courses";
-import type { Lesson } from "@/mock/lessons";
-
 import LessonSidebar from "./LessonSidebar";
 import LessonContent from "./LessonContent";
 import LessonNavigation from "./LessonNavigation";

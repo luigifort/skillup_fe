@@ -1,6 +1,5 @@
 
 import Link from "next/link";
-import type { Course } from "@/mock/courses";
 import styles from "./CourseCard.module.css";
 
 type CourseCardProps = {
